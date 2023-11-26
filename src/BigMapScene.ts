@@ -1,5 +1,6 @@
 import * as BABYLON from 'babylonjs';
-import { Photodome } from './photodomes/photodome';
+import { GLTFFileLoader } from '@babylonjs/loaders';
+import 'babylonjs-loaders';
 
 export class BigMapScene {
   private engine: BABYLON.Engine;
@@ -9,41 +10,49 @@ export class BigMapScene {
   public photodomes: any[] = [];
 
   constructor(canvasElement: HTMLCanvasElement) {
-  this.engine = new BABYLON.Engine(canvasElement, true);
-  this.scene = new BABYLON.Scene(this.engine);
+    this.engine = new BABYLON.Engine(canvasElement, true);
+    this.scene = new BABYLON.Scene(this.engine);
 
-  const ground = BABYLON.MeshBuilder.CreateGround('ground', { width: 50, height: 50 });
-  const groundMaterial = new BABYLON.StandardMaterial('groundMaterial');
+    const ground = BABYLON.MeshBuilder.CreateGround('ground', { width: 500, height: 500 });
+    const groundMaterial = new BABYLON.StandardMaterial('groundMaterial');
 
-  groundMaterial.diffuseColor = new BABYLON.Color3(0.4, 0.4, 0.4); // Grey color as placeholder
-  ground.material = groundMaterial;
+    groundMaterial.diffuseColor = new BABYLON.Color3(0.4, 0.4, 0.4); // Grey color as placeholder
+    ground.material = groundMaterial;
 
-  this.createTree(new BABYLON.Vector3(5, 0.5, 5));
-  this.createTree(new BABYLON.Vector3(-5, 0.5, -5));
-  this.createTree(new BABYLON.Vector3(-5, 0.5, 5));
-  this.createTree(new BABYLON.Vector3(5, 0.5, -5));
+    this.createTree(new BABYLON.Vector3(5, 0.5, 5));
 
-  this.camera = new BABYLON.ArcRotateCamera('camera', -Math.PI / 2, Math.PI / 2.5, 10, new BABYLON.Vector3(0, 0, 0));
-  this.camera.attachControl(canvasElement, true);
+    this.camera = new BABYLON.ArcRotateCamera('camera', -Math.PI / 2, Math.PI / 2.5, 500, new BABYLON.Vector3(0, 0, 0));
+    // this.camera.lowerRadiusLimit = this.camera.upperRadiusLimit = this.camera.radius;
 
-  this.light = new BABYLON.HemisphericLight('light', new BABYLON.Vector3(0, 1, 0));
+    this.camera.attachControl(canvasElement, true);
 
-  this.engine.runRenderLoop(() => {
+    this.light = new BABYLON.HemisphericLight('light', new BABYLON.Vector3(0, 1, 0));
+
+    this.engine.runRenderLoop(() => {
       this.scene.render();
-  });
+    });
 
-  window.addEventListener('resize', () => {
+    window.addEventListener('resize', () => {
       this.engine.resize();
-  });
+    });
 
   }
 
   createTree(position: BABYLON.Vector3) {
-    const tree = BABYLON.MeshBuilder.CreateCylinder('tree', { diameterTop: 0, diameterBottom: 2, height: 4 });
-    tree.position = position;
-    const treeMaterial = new BABYLON.StandardMaterial('treeMaterial');
-    treeMaterial.diffuseColor = new BABYLON.Color3(0.36, 0.2, 0.06); // Brown color as trunk
-    tree.material = treeMaterial;
-    return tree;
+    BABYLON.SceneLoader.Append(
+      '/3d-objects/',
+      'tree_animate.glb',
+      this.scene,
+      (scene) => {
+        // clone meshes[2] and meshes [3]
+        const trunk = scene.meshes[2].clone('trunk', null, undefined);
+        const leaves = scene.meshes[3].clone('leaves', null, undefined);
+
+        // set position of trunk and leaves
+        trunk!.position = new BABYLON.Vector3(position.x+100, position.y, position.z);
+        leaves!.position = new BABYLON.Vector3(position.x+100, position.y, position.z);
+
+      }
+    );
   }
 }

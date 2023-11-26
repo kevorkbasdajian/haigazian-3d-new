@@ -1,4 +1,4 @@
-import * as BABYLON from 'babylonjs';
+import * as BABYLON from '@babylonjs/core';
 import { Photodome } from './photodomes/photodome';
 
 export class MyBabylonScene {
@@ -64,8 +64,8 @@ export class MyBabylonScene {
         new BABYLON.ExecuteCodeAction(
           BABYLON.ActionManager.OnPickTrigger,
           () => {
-            transitionToNextPhotodome(this.photodomes[index+1], this.photodomes[index], this.camera, this.scene);
-            index = index + 1;
+            transitionToNextPhotodome(this.photodomes[index+1 % this.photodomes.length], this.photodomes[index], this.camera, this.scene);
+            index = index + 1 % this.photodomes.length;
             console.log(index)
             console.log(this.photodomes[index])
             

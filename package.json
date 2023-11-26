@@ -15,7 +15,9 @@
   },
   "dependencies": {
     "@babylonjs/core": "^6.25.0",
-    "babylonjs": "^6.25.0",
+    "@babylonjs/loaders": "^6.31.0",
+    "babylonjs": "^6.31.0",
+    "babylonjs-loaders": "^6.31.0",
     "earcut": "^2.2.4"
   }
 }
