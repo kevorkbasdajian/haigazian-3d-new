@@ -1,4 +1,4 @@
-import * as BABYLON from 'babylonjs';
+import * as BABYLON from '@babylonjs/core';
 import { Photodome } from './photodomes/photodome';
 import '@babylonjs/core/Gizmos/positionGizmo';
 
@@ -150,7 +150,6 @@ this.scene.onPointerObservable.add((pointerInfo) => {
           )
         );
       }
-      
 
     this.engine.runRenderLoop(() => {
       this.scene.render();
