@@ -21,6 +21,7 @@ export class MyBabylonScene {
 
     const gizmoManager = new BABYLON.GizmoManager(this.scene);
     gizmoManager.positionGizmoEnabled = true;
+
     this.photodome = new Photodome();
 
     this.camera = new BABYLON.ArcRotateCamera("Camera", Math.PI / 2, Math.PI / 2, 10, BABYLON.Vector3.Zero(), this.scene);
@@ -150,12 +151,23 @@ this.scene.onPointerObservable.add((pointerInfo) => {
           )
         );
       }
-
+      
+      function resizeCanvas(engine:BABYLON.Engine):void {
+        canvasElement.width = window.innerWidth;
+        canvasElement.height = window.innerHeight;
+        engine.resize();
+      }
+      
+      
+  
+      resizeCanvas(this.engine);
     this.engine.runRenderLoop(() => {
       this.scene.render();
     });
 
     window.addEventListener('resize', () => {
+      canvasElement.width = window.innerWidth;
+      canvasElement.height = window.innerHeight;
       this.engine.resize();
     });
   }
@@ -241,3 +253,4 @@ console.log("hi");
 
   return scalingAnimation;
 }
+
