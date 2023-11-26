@@ -8,5 +8,5 @@ window['earcut'] = earcut;
 const canvas = document.getElementById('canvas') as HTMLCanvasElement;
 
 if (canvas) {
-  const babylonScene = new BigMapScene(canvas);
+  const babylonScene = new MyBabylonScene(canvas);
 }
