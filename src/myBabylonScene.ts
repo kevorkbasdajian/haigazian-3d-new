@@ -33,8 +33,8 @@ export class MyBabylonScene {
     this.light = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(0, 1, 0), this.scene);
     this.light.intensity = 0.7;
 
-    this.photodomes.push(new Photodome('testdome', 'photodomes/gate-a.jpg', 32, 1000, this.scene,[], this.camera));
-    this.photodomes.push(new Photodome('testdome1', 'photodomes/gate-a-entrance.jpg', 32, 1000, this.scene, [], this.camera));
+    this.photodomes.push(new Photodome('number1', 'photodomes/gate-a.jpg', 32, 1000, this.scene,[], this.camera));
+    this.photodomes.push(new Photodome('number2', 'photodomes/gate-a-entrance.jpg', 32, 1000, this.scene, [], this.camera));
     this.photodomes.push(new Photodome('testdome2', 'photodomes/gate-a-mid.jpg', 32, 1000, this.scene, [], this.camera));
     this.photodomes.push(new Photodome('testdome3', 'photodomes/meh-entrance.jpg', 32, 1000, this.scene, [], this.camera));
     this.photodomes.push(new Photodome('testdome4', 'photodomes/meh-dorm.jpg', 32, 1000, this.scene, [], this.camera));
@@ -44,13 +44,13 @@ export class MyBabylonScene {
       new Arrow(this.photodomes[1],'arrow1', this.scene, new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 76.37898254394531)),
     ]);
     this.photodomes[1].setArrows([
-      new Arrow(this.photodomes[0],'arrow2', this.scene, new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 76.37898254394531)),
+      new Arrow(this.photodomes[0],'arrow2', this.scene, new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 56.37898254394531)),
   ]);
 
   console.log("parent photodome", this.photodomes[1].arrows[0].parentPhotodome)
 
     this.photodomes[0].setEnabled(true);
-
+    this.photodomes[1].setEnabled(false);
 
     // for (let index = 0; index < this.photodomes.length; index++) {
     //   const arrowMesh = BABYLON.MeshBuilder.CreatePlane(`arrow${1}`, { width: 1, height: 1 }, this.scene);
@@ -124,7 +124,7 @@ export class MyBabylonScene {
 
     this.engine.runRenderLoop(() => {
       this.scene.render();
-      console.log("photodome:::", this.photodomes.find(photodome => photodome.isEnabled()))
+      // console.log("photodome:::", this.photodomes.find(photodome => photodome.isEnabled()))
     });
 
     window.addEventListener('resize', () => {

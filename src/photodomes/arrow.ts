@@ -40,11 +40,15 @@ export class Arrow extends BABYLON.Mesh {
                 case BABYLON.PointerEventTypes.POINTERMOVE:
                     if (pointerInfo.pickInfo && pointerInfo.pickInfo.hit && pointerInfo.pickInfo.pickedMesh === this) {
                         if (!isPointerOverMesh) {
+                          console.log("///////////////////////////////////////////////////",this.parentPhotodome)
+
                             scene.beginAnimation(this, 0, 60, false);
                             isPointerOverMesh = true;
                         }
                     } else {
                         if (isPointerOverMesh) {
+                          console.log("///////////////////////////////////////////////////",this.parentPhotodome)
+
                             scene.beginAnimation(this, 60, 120, false);
                             isPointerOverMesh = false;
                         }
@@ -54,6 +58,8 @@ export class Arrow extends BABYLON.Mesh {
         });
 
         this.gizmoManager.attachToMesh(plane);
+
+        console.log(this.parentPhotodome);
 
         this.gizmoManager.gizmos.positionGizmo!.onDragEndObservable.add(() => {
             console.log(`Arrow new position: ${this.position}`);
@@ -66,7 +72,6 @@ export class Arrow extends BABYLON.Mesh {
             new BABYLON.ExecuteCodeAction(
                 BABYLON.ActionManager.OnPickTrigger,
                 () => {
-                    console.log(this.photodome)
                     transitionToPhotodome(photodome, this.parentPhotodome!, photodome.camera, scene);
                     console.log(`Transitioned to photodome at index: ${0 + 1}`);
                     console.log("parent Photodome 11111", this.parentPhotodome)
@@ -154,8 +159,8 @@ function createScalingAnimation(mesh: BABYLON.Mesh, scaleTo: BABYLON.Vector3, du
     scene.beginDirectAnimation(targetPhotodome.material, [photodomeAlphaAnimation], 0, transitionDuration, false);
   
     currentPhotodome.setEnabled(false);
-    scene.registerAfterRender(() => {
+    // scene.registerAfterRender(() => {
       targetPhotodome.setEnabled(true);
-      scene.unregisterAfterRender(() => { });
-    });
+    //   scene.unregisterAfterRender(() => { });
+    // });
   }

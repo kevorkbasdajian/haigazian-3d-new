@@ -42,6 +42,11 @@ export class Photodome extends BABYLON.PhotoDome {
 
     setEnabled(enabled: boolean) {
         if (enabled) {
+            this.arrows.forEach(arrow => {
+                arrow.setEnabled(true);
+                // destroy gizmo manager
+                // arrow.gizmoManager.dispose();
+            });
             super.setEnabled(true);
         }
         else {
