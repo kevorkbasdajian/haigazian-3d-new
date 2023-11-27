@@ -1,6 +1,7 @@
 import * as BABYLON from '@babylonjs/core';
 import { Photodome } from './photodomes/photodome';
-import '@babylonjs/core/Gizmos/positionGizmo';
+;
+import { Arrow } from './photodomes/arrow';
 
 
 export class MyBabylonScene {
@@ -8,161 +9,122 @@ export class MyBabylonScene {
   private scene: BABYLON.Scene;
   private camera: BABYLON.ArcRotateCamera;
   private light: BABYLON.HemisphericLight;
-  private photodome: Photodome;
-  public photodomes: any[] = [];
+  public photodomes: Photodome[] = [];
 
   constructor(canvasElement: HTMLCanvasElement) {
-
-
-
-
     this.engine = new BABYLON.Engine(canvasElement, true);
     this.scene = new BABYLON.Scene(this.engine);
 
-    const gizmoManager = new BABYLON.GizmoManager(this.scene);
-    gizmoManager.positionGizmoEnabled = true;
-
-    this.photodome = new Photodome();
+    // const gizmoManager = new BABYLON.GizmoManager(this.scene);
+    // gizmoManager.positionGizmoEnabled = true;
 
     this.camera = new BABYLON.ArcRotateCamera("Camera", Math.PI / 2, Math.PI / 2, 10, BABYLON.Vector3.Zero(), this.scene);
     this.camera.setTarget(BABYLON.Vector3.Zero());
-    this.camera.attachControl(canvasElement, true); // Set to true to allow camera control with mouse / touch
-    
-    // Prevent the camera from going below the horizon (0.1 radians above the bottom)
+    this.camera.attachControl(canvasElement, true);
+
     this.camera.lowerRadiusLimit = this.camera.upperRadiusLimit = this.camera.radius;
 
-    // Lock the beta angle so the camera doesn't move up or down
-    // this.camera.lowerBetaLimit = this.camera.upperBetaLimit = Math.PI/2;
-    
-    // Lock the camera's target to the center of the PhotoDome
     this.camera.setTarget(BABYLON.Vector3.Zero());
-    
-    // Optional: Adjust the camera's speed and inertia for a smoother experience
-    this.camera.angularSensibilityX = 1000; // Control sensitivity of rotation - lower number is more sensitive
-    this.camera.angularSensibilityY = 1000; // Control sensitivity of rotation - lower number is more sensitive
-    this.camera.inertia = 0.9; // Adjust the inertia of the camera (0 = no inertia, 1 = full inertia)
+
+    this.camera.angularSensibilityX = 1000;
+    this.camera.angularSensibilityY = 1000;
+    this.camera.inertia = 0.9;
 
     this.light = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(0, 1, 0), this.scene);
     this.light.intensity = 0.7;
 
-    const dome1 = this.photodome.createPhotodome('testdome', 'photodomes/gate-a.jpg', 64, 1000, this.scene);
-    dome1.setEnabled(true);
-    this.photodomes.push(dome1);
+    this.photodomes.push(new Photodome('testdome', 'photodomes/gate-a.jpg', 32, 1000, this.scene,[], this.camera));
+    this.photodomes.push(new Photodome('testdome1', 'photodomes/gate-a-entrance.jpg', 32, 1000, this.scene, [], this.camera));
+    this.photodomes.push(new Photodome('testdome2', 'photodomes/gate-a-mid.jpg', 32, 1000, this.scene, [], this.camera));
+    this.photodomes.push(new Photodome('testdome3', 'photodomes/meh-entrance.jpg', 32, 1000, this.scene, [], this.camera));
+    this.photodomes.push(new Photodome('testdome4', 'photodomes/meh-dorm.jpg', 32, 1000, this.scene, [], this.camera));
+    this.photodomes.push(new Photodome('testdome5', 'photodomes/class.jpg', 32, 1000, this.scene, [], this.camera));
 
-    const dome2 = this.photodome.createPhotodome('testdome1', 'photodomes/gate-a-entrance.jpg', 32, 1000, this.scene);
-    dome2.setEnabled(false);
-    this.photodomes.push(dome2);
+    this.photodomes[0].setArrows([
+      new Arrow(this.photodomes[1],'arrow1', this.scene, new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 76.37898254394531)),
+    ]);
+    this.photodomes[1].setArrows([
+      new Arrow(this.photodomes[0],'arrow2', this.scene, new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 76.37898254394531)),
+  ]);
 
-    const dome3 = this.photodome.createPhotodome('testdome2', 'photodomes/gate-a-mid.jpg', 32, 1000, this.scene);
-    dome3.setEnabled(false);
-    this.photodomes.push(dome3);
+  console.log("parent photodome", this.photodomes[1].arrows[0].parentPhotodome)
 
-    const dome4 = this.photodome.createPhotodome('testdome3', 'photodomes/meh-entrance.jpg', 32, 1000, this.scene);
-    dome4.setEnabled(false);
-    this.photodomes.push(dome4);
+    this.photodomes[0].setEnabled(true);
 
-    const dome5 = this.photodome.createPhotodome('testdome4', 'photodomes/meh-dorm.jpg', 32, 1000, this.scene);
-    dome5.setEnabled(false);
-    this.photodomes.push(dome5);
 
-    const dome6 = this.photodome.createPhotodome('testdome4', 'photodomes/class.jpg', 32, 1000, this.scene);
-    dome6.setEnabled(false);
-    this.photodomes.push(dome6);
+    // for (let index = 0; index < this.photodomes.length; index++) {
+    //   const arrowMesh = BABYLON.MeshBuilder.CreatePlane(`arrow${1}`, { width: 1, height: 1 }, this.scene);
 
-    // this.photodomes.forEach((photodome, index) => {
-      for (let index = 0; index < 1; index++) {
-        console.log(index);
-      
-        // Create a plane to serve as the arrow
-        const arrowMesh = BABYLON.MeshBuilder.CreatePlane(`arrow${index}`, { width: 1, height: 1 }, this.scene);
-      
-        // Set the initial position of the arrow within the photodome
-        arrowMesh.position = new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 76.37898254394531);
-      
-        // Scale the arrow as needed
-        arrowMesh.scaling = new BABYLON.Vector3(12, 12, 12);
-        arrowMesh.rotation= new BABYLON.Vector3(Math.PI/2, -Math.PI/6,0);
-      
-        // Make the arrow clickable
-        arrowMesh.isPickable = true;
-      
-        // Create a material for the arrow
-        const arrowMaterial = new BABYLON.StandardMaterial(`arrowMaterial${index}`, this.scene);
-      
-        // Set the path to your arrow texture and ensure the texture is loaded correctly
-        arrowMaterial.diffuseTexture = new BABYLON.Texture('/public/textures/arrowTexture.png', this.scene);
-      
-        // If the texture has transparency, enable alpha blending
-        arrowMaterial.diffuseTexture.hasAlpha = true;
-        arrowMaterial.useAlphaFromDiffuseTexture = true;
-      
-        // Apply the material to the arrow
-        arrowMesh.material = arrowMaterial;
+    //   arrowMesh.position = new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 76.37898254394531);
 
-       // Usage
-let originalScaling = arrowMesh.scaling.clone();
-let hoverScaling = originalScaling.scale(1.1);
+    //   arrowMesh.scaling = new BABYLON.Vector3(12, 12, 12);
+    //   arrowMesh.rotation = new BABYLON.Vector3(Math.PI / 2, -Math.PI / 6, 0);
 
-// Attach the animation for hover
-arrowMesh.animations.push(createScalingAnimation(arrowMesh, hoverScaling));
+    //   arrowMesh.isPickable = true;
 
-// Attach the animation for unhover (return to original scale)
-arrowMesh.animations.push(createScalingAnimation(arrowMesh, originalScaling));
-let isPointerOverMesh = false;
-// In your pointer observable
-this.scene.onPointerObservable.add((pointerInfo) => {
-    switch (pointerInfo.type) {
-        case BABYLON.PointerEventTypes.POINTERMOVE:
-            if (pointerInfo.pickInfo && pointerInfo.pickInfo.hit && pointerInfo.pickInfo.pickedMesh === arrowMesh) {
-                if (!isPointerOverMesh) {
-                  console.log("hi");
-                    this.scene.beginAnimation(arrowMesh, 0, 60, false);  // Start the hover animation
-                    isPointerOverMesh = true;
-                }
-            } else {
-                if (isPointerOverMesh) {
-                  console.log("bye");
-                    this.scene.beginAnimation(arrowMesh, 60, 120, false);  // Start the unhover animation
-                    isPointerOverMesh = false;
-                }
-            }
-            break;
+    //   const arrowMaterial = new BABYLON.StandardMaterial(`arrowMaterial${1}`, this.scene);
+
+    //   arrowMaterial.diffuseTexture = new BABYLON.Texture('/textures/arrowTexture.png', this.scene);
+
+    //   arrowMaterial.diffuseTexture.hasAlpha = true;
+    //   arrowMaterial.useAlphaFromDiffuseTexture = true;
+
+    //   arrowMesh.material = arrowMaterial;
+
+    //   let originalScaling = arrowMesh.scaling.clone();
+    //   let hoverScaling = originalScaling.scale(1.1);
+
+    //   arrowMesh.animations.push(createScalingAnimation(arrowMesh, hoverScaling));
+
+    //   arrowMesh.animations.push(createScalingAnimation(arrowMesh, originalScaling));
+    //   let isPointerOverMesh = false;
+    //   this.scene.onPointerObservable.add((pointerInfo) => {
+    //     switch (pointerInfo.type) {
+    //       case BABYLON.PointerEventTypes.POINTERMOVE:
+    //         if (pointerInfo.pickInfo && pointerInfo.pickInfo.hit && pointerInfo.pickInfo.pickedMesh === arrowMesh) {
+    //           if (!isPointerOverMesh) {
+    //             this.scene.beginAnimation(arrowMesh, 0, 60, false);
+    //             isPointerOverMesh = true;
+    //           }
+    //         } else {
+    //           if (isPointerOverMesh) {
+    //             this.scene.beginAnimation(arrowMesh, 60, 120, false);
+    //             isPointerOverMesh = false;
+    //           }
+    //         }
+    //         break;
+    //     }
+    //   });
+
+    //   gizmoManager.attachToMesh(arrowMesh);
+
+    //   gizmoManager.gizmos.positionGizmo!.onDragEndObservable.add(() => {
+    //     console.log(`Arrow new position: ${arrowMesh.position}`);
+    //   });
+
+    //   arrowMesh.actionManager = new BABYLON.ActionManager(this.scene);
+    //   arrowMesh.actionManager.registerAction(
+    //     new BABYLON.ExecuteCodeAction(
+    //       BABYLON.ActionManager.OnPickTrigger,
+    //       () => {
+    //         transitionToPhotodome(this.photodomes[0 + 1], this.photodomes[0], this.camera, this.scene);
+    //         console.log(`Transitioned to photodome at index: ${0 + 1}`);
+    //       }
+    //     )
+    //   );
+    // }
+
+    function resizeCanvas(engine:BABYLON.Engine):void {
+      canvasElement.width = window.innerWidth;
+      canvasElement.height = window.innerHeight;
+      engine.resize();
     }
-});
-      
-        // Attach the gizmo to the arrow mesh for positioning
-        gizmoManager.attachToMesh(arrowMesh);
-      
-        // Log the new position of the arrow after it's moved
-        gizmoManager.gizmos.positionGizmo!.onDragEndObservable.add(() => {
-          console.log(`Arrow new position: ${arrowMesh.position}`);
-        });
-      
-        // Handle the click event on the arrow
-        arrowMesh.actionManager = new BABYLON.ActionManager(this.scene);
-        arrowMesh.actionManager.registerAction(
-          new BABYLON.ExecuteCodeAction(
-            BABYLON.ActionManager.OnPickTrigger,
-            () => {
-              transitionToNextPhotodome(this.photodomes[index+1], this.photodomes[index], this.camera, this.scene);
-              // Be cautious with modifying 'index' inside a loop
-              console.log(`Transitioned to photodome at index: ${index + 1}`);
-            }
-          )
-        );
-      }
-      
-      function resizeCanvas(engine:BABYLON.Engine):void {
-        canvasElement.width = window.innerWidth;
-        canvasElement.height = window.innerHeight;
-        engine.resize();
-      }
-      
-      
-  
-      resizeCanvas(this.engine);
+
+    resizeCanvas(this.engine);
+
     this.engine.runRenderLoop(() => {
       this.scene.render();
+      console.log("photodome:::", this.photodomes.find(photodome => photodome.isEnabled()))
     });
 
     window.addEventListener('resize', () => {
@@ -171,21 +133,73 @@ this.scene.onPointerObservable.add((pointerInfo) => {
       this.engine.resize();
     });
   }
+
+  createArrow(position: BABYLON.Vector3) {
+    const arrowMesh = BABYLON.MeshBuilder.CreatePlane(`arrow${1}`, { width: 1, height: 1 }, this.scene);
+
+    arrowMesh.position = position;
+
+    arrowMesh.scaling = new BABYLON.Vector3(12, 12, 12);
+    arrowMesh.rotation = new BABYLON.Vector3(Math.PI / 2, -Math.PI / 6, 0);
+
+    arrowMesh.isPickable = true;
+
+    const arrowMaterial = new BABYLON.StandardMaterial(`arrowMaterial${1}`, this.scene);
+
+    arrowMaterial.diffuseTexture = new BABYLON.Texture('/textures/arrowTexture.png', this.scene);
+
+    arrowMaterial.diffuseTexture.hasAlpha = true;
+    arrowMaterial.useAlphaFromDiffuseTexture = true;
+
+    arrowMesh.material = arrowMaterial;
+
+    let originalScaling = arrowMesh.scaling.clone();
+    let hoverScaling = originalScaling.scale(1.1);
+
+    arrowMesh.animations.push(createScalingAnimation(arrowMesh, hoverScaling));
+
+    arrowMesh.animations.push(createScalingAnimation(arrowMesh, originalScaling));
+    let isPointerOverMesh = false;
+    this.scene.onPointerObservable.add((pointerInfo) => {
+      switch (pointerInfo.type) {
+        case BABYLON.PointerEventTypes.POINTERMOVE:
+          if (pointerInfo.pickInfo && pointerInfo.pickInfo.hit && pointerInfo.pickInfo.pickedMesh === arrowMesh) {
+            if (!isPointerOverMesh) {
+              this.scene.beginAnimation(arrowMesh, 0, 60, false);
+              isPointerOverMesh = true;
+            }
+          } else {
+            if (isPointerOverMesh) {
+              this.scene.beginAnimation(arrowMesh, 60, 120, false);
+              isPointerOverMesh = false;
+            }
+          }
+          break;
+      }
+    });
+
+    // arrowMesh.actionManager = new BABYLON.ActionManager(this.scene);
+    // arrowMesh.actionManager.registerAction(
+    //   new BABYLON.ExecuteCodeAction(
+    //     BABYLON.ActionManager.OnPickTrigger,
+    //     () => {
+    //       transitionToPhotodome(this.photodomes[index + 1], this.photodomes[index], this.camera, this.scene);
+    //       console.log(`Transitioned to photodome at index: ${index + 1}`);
+    //     }
+    //   )
+    // );
+  }
 }
 
-function transitionToNextPhotodome(targetPhotodome: any, currentPhotodome: any, camera: BABYLON.ArcRotateCamera, scene: BABYLON.Scene) {
-  // Define the duration of the transition (in frames)
-  const transitionDuration = 30; // Adjust as needed
+function transitionToPhotodome(targetPhotodome: any, currentPhotodome: any, camera: BABYLON.ArcRotateCamera, scene: BABYLON.Scene) {
+  const transitionDuration = 30;
 
-  // Set the target camera properties
   const targetAlpha = 0;
   const targetBeta = 1.5;
   const targetRadius = 5;
 
-  // Set the target photodome's alpha
   targetPhotodome.material.alpha = 0;
 
-  // Create animations for camera and photodome alpha
   const cameraAnimation = new BABYLON.Animation(
     "cameraAnimation",
     "radius",
@@ -216,32 +230,26 @@ function transitionToNextPhotodome(targetPhotodome: any, currentPhotodome: any, 
 
   photodomeAlphaAnimation.setKeys(photodomeAlphaKeys);
 
-  // Register animations
   scene.beginDirectAnimation(camera, [cameraAnimation], 0, transitionDuration, false);
   scene.beginDirectAnimation(targetPhotodome.material, [photodomeAlphaAnimation], 0, transitionDuration, false);
 
-  // Disable the current photodome
   currentPhotodome.setEnabled(false);
-  // Enable the target photodome after the transition
   scene.registerAfterRender(() => {
     targetPhotodome.setEnabled(true);
-    scene.unregisterAfterRender(() => {});
+    scene.unregisterAfterRender(() => { });
   });
 }
 
 function createScalingAnimation(mesh: BABYLON.Mesh, scaleTo: BABYLON.Vector3, duration = 60): BABYLON.Animation {
-  // Create an animation object
   let scalingAnimation = new BABYLON.Animation("scalingAnimation", "scaling", 60, BABYLON.Animation.ANIMATIONTYPE_VECTOR3, BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT);
-console.log("hi");
-  // The key frames: start and end
-  let keys = []; 
+  let keys = [];
   keys.push({
-      frame: 0,
-      value: mesh.scaling.clone()
+    frame: 0,
+    value: mesh.scaling.clone()
   });
   keys.push({
-      frame: duration,
-      value: scaleTo
+    frame: duration,
+    value: scaleTo
   });
 
   scalingAnimation.setKeys(keys);

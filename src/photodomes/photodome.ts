@@ -1,18 +1,56 @@
 import * as BABYLON from '@babylonjs/core';
-export class Photodome {
-    constructor() {}
+import { Arrow } from './arrow';
 
-    createPhotodome(name: string, imageUrl: string, resolution: number = 32, size: number = 1000, scene: any) {
-        // Create a photodome
-        var photodome = new BABYLON.PhotoDome(
-            name,
-            imageUrl,
-            {
-                resolution: resolution,
-                size: size
-            },
-            scene
+export class Photodome extends BABYLON.PhotoDome {
+    arrows: Arrow[] = [];
+    camera: BABYLON.ArcRotateCamera
+
+
+    constructor(name: string, imageUrl: string, resolution: number = 32, size: number = 1000, scene: BABYLON.Scene, arrows: Arrow[] = [], camera: BABYLON.ArcRotateCamera) {
+        super(name, imageUrl, {
+            resolution: resolution,
+            size: size
+        }, scene
         );
-        return photodome;
+        this.setEnabled(false);
+        this.camera = camera;
+        this.arrows = arrows;
+    }
+
+    setArrows(arrows: Arrow[]) {
+        this.arrows = arrows;
+        arrows.forEach(arrow => {
+            arrow.parentPhotodome = this;
+        });
+    }
+
+    addArrow(arrowMesh: Arrow) {
+        this.arrows.push(arrowMesh);
+    }
+
+    showArrows() {
+        this.arrows.forEach(arrow => {
+            arrow.isVisible = true;
+        });
+    }
+
+    hideArrows() {
+        this.arrows.forEach(arrow => {
+            arrow.isVisible = false;
+        });
+    }
+
+    setEnabled(enabled: boolean) {
+        if (enabled) {
+            super.setEnabled(true);
+        }
+        else {
+            this.arrows.forEach(arrow => {
+                arrow.setEnabled(false);
+                // destroy gizmo manager
+                arrow.gizmoManager.dispose();
+            });
+            super.setEnabled(false);
+        }
     }
 }
