@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -7,6 +7,22 @@
     <title>Vite + TS</title>
   </head>
   <body>
+    <!-- create close button with styling position it on top right make it big -->
+    <button id="close">X</button>
+
+    <div id="tooltip" class="tooltip" style="display: none">
+      <h2>Building Name</h2>
+      <p>The Haigazian University Campus consists of seven owned buildings:
+        Mehagian (Academic), Mugar (Administration and Libraries), Aharonian Building (Academic and Administration), Philibosian (Student Life and Administration), College (Leased and Academic), Heritage (Administration and Academic) and Dormitory Building (Leased).
+        
+        The net total space is approximately 7275 m2, of which 1,952 m2 is in direct support of the academic programs, such as classrooms, multimedia rooms and various computer and science labs, two libraries and 1,096 m2 that support 56 offices.  Additional space includes warehouses, cafeterias, lounges and other miscellaneous activity halls.
+        
+        The University has over 28 classrooms and 4 computer labs, with an average seating capacity of 25 students per each class.  Additionally, HU has one Physics lab, one Chemistry lab, one Biology lab, one Nutrition lab, one Trading lab, and one Cooking lab.  All the labs are equipped with modern and up-to-date technology.</p>
+    </div>
+    <!-- add on click listener to button -->
+    <div id="minimap-wrapper" class="minimap-wrapper">
+      <canvas id="mini-map"></canvas>
+    </div>
     <canvas id="canvas"></canvas>
     <script type="module" src="/src/main.ts"></script>
   </body>

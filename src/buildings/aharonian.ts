@@ -1,12 +1,12 @@
 import * as BABYLON from 'babylonjs';
-import { StandardMaterial } from 'babylonjs';
+// import { StandardMaterial } from 'babylonjs';
 
 export function createAharonianBuilding(scene: BABYLON.Scene): BABYLON.Mesh {
     // Scalling
     const depthScale = 2;
     const widthScale = 2.5;
     const heightScale = 2;
-    const ahLeftWidth = 1;
+    // const ahLeftWidth = 1;
     const aharonianHeight = 2;
     const ahCenterDepth = 0.7;
 

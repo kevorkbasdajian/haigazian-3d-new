@@ -19,8 +19,9 @@ export class Photodome extends BABYLON.PhotoDome {
 
     setArrows(arrows: Arrow[]) {
         this.arrows = arrows;
-        arrows.forEach(arrow => {
+        this.arrows.forEach(arrow => {
             arrow.parentPhotodome = this;
+            arrow.setEnabled(false);
         });
     }
 
@@ -58,4 +59,53 @@ export class Photodome extends BABYLON.PhotoDome {
             super.setEnabled(false);
         }
     }
+
+    transitionToPhotodome(targetPhotodome: Photodome, currentPhotodome: Photodome, camera: BABYLON.ArcRotateCamera, scene: BABYLON.Scene) {
+        console.log("transition functiom")
+    
+        const transitionDuration = 30;
+      
+        const targetRadius = 5;
+      
+        targetPhotodome.material.alpha = 0;
+      
+        const cameraAnimation = new BABYLON.Animation(
+          "cameraAnimation",
+          "radius",
+          transitionDuration,
+          BABYLON.Animation.ANIMATIONTYPE_FLOAT,
+          BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT
+        );
+      
+        const cameraKeys = [
+          { frame: 0, value: camera.radius },
+          { frame: transitionDuration, value: targetRadius }
+        ];
+      
+        cameraAnimation.setKeys(cameraKeys);
+      
+        const photodomeAlphaAnimation = new BABYLON.Animation(
+          "photodomeAlphaAnimation",
+          "alpha",
+          transitionDuration,
+          BABYLON.Animation.ANIMATIONTYPE_FLOAT,
+          BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT
+        );
+      
+        const photodomeAlphaKeys = [
+          { frame: 0, value: targetPhotodome.material.alpha },
+          { frame: transitionDuration, value: 1 }
+        ];
+      
+        photodomeAlphaAnimation.setKeys(photodomeAlphaKeys);
+      
+        scene.beginDirectAnimation(camera, [cameraAnimation], 0, transitionDuration, false);
+        scene.beginDirectAnimation(targetPhotodome.material, [photodomeAlphaAnimation], 0, transitionDuration, false);
+      
+        currentPhotodome.setEnabled(false);
+        // scene.registerAfterRender(() => {
+          targetPhotodome.setEnabled(true);
+        //   scene.unregisterAfterRender(() => { });
+        // });
+      }
 }

@@ -62,7 +62,7 @@ export class Arrow extends BABYLON.Mesh {
         console.log(this.parentPhotodome);
 
         this.gizmoManager.gizmos.positionGizmo!.onDragEndObservable.add(() => {
-            console.log(`Arrow new position: ${this.position}`);
+            console.log(`Arrow new position: ${plane.position}`);
         });
 
         console.log(this.gizmoManager)
@@ -119,8 +119,6 @@ function createScalingAnimation(mesh: BABYLON.Mesh, scaleTo: BABYLON.Vector3, du
 
     const transitionDuration = 30;
   
-    const targetAlpha = 0;
-    const targetBeta = 1.5;
     const targetRadius = 5;
   
     targetPhotodome.material.alpha = 0;

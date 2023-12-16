@@ -1,22 +1,18 @@
 import * as BABYLON from '@babylonjs/core';
 import { Photodome } from './photodomes/photodome';
-;
 import { Arrow } from './photodomes/arrow';
 
 
 export class MyBabylonScene {
   private engine: BABYLON.Engine;
-  private scene: BABYLON.Scene;
-  private camera: BABYLON.ArcRotateCamera;
+  public scene: BABYLON.Scene;
+  public camera: BABYLON.ArcRotateCamera;
   private light: BABYLON.HemisphericLight;
   public photodomes: Photodome[] = [];
 
   constructor(canvasElement: HTMLCanvasElement) {
     this.engine = new BABYLON.Engine(canvasElement, true);
     this.scene = new BABYLON.Scene(this.engine);
-
-    // const gizmoManager = new BABYLON.GizmoManager(this.scene);
-    // gizmoManager.positionGizmoEnabled = true;
 
     this.camera = new BABYLON.ArcRotateCamera("Camera", Math.PI / 2, Math.PI / 2, 10, BABYLON.Vector3.Zero(), this.scene);
     this.camera.setTarget(BABYLON.Vector3.Zero());
@@ -33,7 +29,7 @@ export class MyBabylonScene {
     this.light = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(0, 1, 0), this.scene);
     this.light.intensity = 0.7;
 
-    this.photodomes.push(new Photodome('number1', 'photodomes/gate-a.jpg', 32, 1000, this.scene,[], this.camera));
+    this.photodomes.push(new Photodome('number1', 'photodomes/gate-a.jpg', 32, 1000, this.scene, [], this.camera));
     this.photodomes.push(new Photodome('number2', 'photodomes/gate-a-entrance.jpg', 32, 1000, this.scene, [], this.camera));
     this.photodomes.push(new Photodome('testdome2', 'photodomes/gate-a-mid.jpg', 32, 1000, this.scene, [], this.camera));
     this.photodomes.push(new Photodome('testdome3', 'photodomes/meh-entrance.jpg', 32, 1000, this.scene, [], this.camera));
@@ -41,80 +37,34 @@ export class MyBabylonScene {
     this.photodomes.push(new Photodome('testdome5', 'photodomes/class.jpg', 32, 1000, this.scene, [], this.camera));
 
     this.photodomes[0].setArrows([
-      new Arrow(this.photodomes[1],'arrow1', this.scene, new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 76.37898254394531)),
+      new Arrow(this.photodomes[1], 'arrow1', this.scene, new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 76.37898254394531)),
     ]);
     this.photodomes[1].setArrows([
-      new Arrow(this.photodomes[0],'arrow2', this.scene, new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 56.37898254394531)),
-  ]);
+      new Arrow(this.photodomes[2], 'arrow2', this.scene, new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 56.37898254394531)),
+      new Arrow(this.photodomes[0], 'arrow7', this.scene, new BABYLON.Vector3(34.406063079833984, -19.257183074951172, 56.37898254394531)),
+    ]);
+    this.photodomes[2].setArrows([
+      new Arrow(this.photodomes[3], 'arrow3', this.scene, new BABYLON.Vector3(44.406063079833984, -19.257183074951172, 56.37898254394531)),
+      new Arrow(this.photodomes[1], 'arrow8', this.scene, new BABYLON.Vector3(34.406063079833984, -19.257183074951172, 56.37898254394531)),
+    ]);
+    this.photodomes[3].setArrows([
+      new Arrow(this.photodomes[4], 'arrow4', this.scene, new BABYLON.Vector3(64.406063079833984, -19.257183074951172, 56.37898254394531)),
+      new Arrow(this.photodomes[2], 'arrow9', this.scene, new BABYLON.Vector3(34.406063079833984, -19.257183074951172, 56.37898254394531)),
+    ]);
+    this.photodomes[4].setArrows([
+      new Arrow(this.photodomes[5], 'arrow5', this.scene, new BABYLON.Vector3(74.406063079833984, -19.257183074951172, 56.37898254394531)),
+      new Arrow(this.photodomes[3], 'arrow10', this.scene, new BABYLON.Vector3(34.406063079833984, -19.257183074951172, 56.37898254394531)),
+    ]);
+    this.photodomes[5].setArrows([
+      new Arrow(this.photodomes[0], 'arrow6', this.scene, new BABYLON.Vector3(14.406063079833984, -19.257183074951172, 56.37898254394531)),
+      new Arrow(this.photodomes[4], 'arrow11', this.scene, new BABYLON.Vector3(34.406063079833984, -19.257183074951172, 56.37898254394531)),
+    ]);
 
-  console.log("parent photodome", this.photodomes[1].arrows[0].parentPhotodome)
+    console.log("parent photodome", this.photodomes[1].arrows[0].parentPhotodome)
 
     this.photodomes[0].setEnabled(true);
-    this.photodomes[1].setEnabled(false);
 
-    // for (let index = 0; index < this.photodomes.length; index++) {
-    //   const arrowMesh = BABYLON.MeshBuilder.CreatePlane(`arrow${1}`, { width: 1, height: 1 }, this.scene);
-
-    //   arrowMesh.position = new BABYLON.Vector3(54.406063079833984, -19.257183074951172, 76.37898254394531);
-
-    //   arrowMesh.scaling = new BABYLON.Vector3(12, 12, 12);
-    //   arrowMesh.rotation = new BABYLON.Vector3(Math.PI / 2, -Math.PI / 6, 0);
-
-    //   arrowMesh.isPickable = true;
-
-    //   const arrowMaterial = new BABYLON.StandardMaterial(`arrowMaterial${1}`, this.scene);
-
-    //   arrowMaterial.diffuseTexture = new BABYLON.Texture('/textures/arrowTexture.png', this.scene);
-
-    //   arrowMaterial.diffuseTexture.hasAlpha = true;
-    //   arrowMaterial.useAlphaFromDiffuseTexture = true;
-
-    //   arrowMesh.material = arrowMaterial;
-
-    //   let originalScaling = arrowMesh.scaling.clone();
-    //   let hoverScaling = originalScaling.scale(1.1);
-
-    //   arrowMesh.animations.push(createScalingAnimation(arrowMesh, hoverScaling));
-
-    //   arrowMesh.animations.push(createScalingAnimation(arrowMesh, originalScaling));
-    //   let isPointerOverMesh = false;
-    //   this.scene.onPointerObservable.add((pointerInfo) => {
-    //     switch (pointerInfo.type) {
-    //       case BABYLON.PointerEventTypes.POINTERMOVE:
-    //         if (pointerInfo.pickInfo && pointerInfo.pickInfo.hit && pointerInfo.pickInfo.pickedMesh === arrowMesh) {
-    //           if (!isPointerOverMesh) {
-    //             this.scene.beginAnimation(arrowMesh, 0, 60, false);
-    //             isPointerOverMesh = true;
-    //           }
-    //         } else {
-    //           if (isPointerOverMesh) {
-    //             this.scene.beginAnimation(arrowMesh, 60, 120, false);
-    //             isPointerOverMesh = false;
-    //           }
-    //         }
-    //         break;
-    //     }
-    //   });
-
-    //   gizmoManager.attachToMesh(arrowMesh);
-
-    //   gizmoManager.gizmos.positionGizmo!.onDragEndObservable.add(() => {
-    //     console.log(`Arrow new position: ${arrowMesh.position}`);
-    //   });
-
-    //   arrowMesh.actionManager = new BABYLON.ActionManager(this.scene);
-    //   arrowMesh.actionManager.registerAction(
-    //     new BABYLON.ExecuteCodeAction(
-    //       BABYLON.ActionManager.OnPickTrigger,
-    //       () => {
-    //         transitionToPhotodome(this.photodomes[0 + 1], this.photodomes[0], this.camera, this.scene);
-    //         console.log(`Transitioned to photodome at index: ${0 + 1}`);
-    //       }
-    //     )
-    //   );
-    // }
-
-    function resizeCanvas(engine:BABYLON.Engine):void {
+    function resizeCanvas(engine: BABYLON.Engine): void {
       canvasElement.width = window.innerWidth;
       canvasElement.height = window.innerHeight;
       engine.resize();
@@ -189,12 +139,19 @@ export class MyBabylonScene {
     //   )
     // );
   }
+
+  public getActivePhotodome(): Photodome {
+    return this.photodomes.find(photodome => photodome.isEnabled())!;
+  }
 }
 
+// @ts-ignore
 function transitionToPhotodome(targetPhotodome: any, currentPhotodome: any, camera: BABYLON.ArcRotateCamera, scene: BABYLON.Scene) {
   const transitionDuration = 30;
 
+// @ts-ignore
   const targetAlpha = 0;
+// @ts-ignore
   const targetBeta = 1.5;
   const targetRadius = 5;
 

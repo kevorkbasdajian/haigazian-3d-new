@@ -1,12 +1,12 @@
 import * as BABYLON from 'babylonjs';
-import { GLTFFileLoader } from '@babylonjs/loaders';
+
 import 'babylonjs-loaders';
 
 export class BigMapScene {
   private engine: BABYLON.Engine;
   private scene: BABYLON.Scene;
   private camera: BABYLON.ArcRotateCamera;
-  private light: BABYLON.HemisphericLight;
+  protected light: BABYLON.HemisphericLight;
   public photodomes: any[] = [];
 
   constructor(canvasElement: HTMLCanvasElement) {

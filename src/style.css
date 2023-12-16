@@ -1,4 +1,5 @@
-body,html {
+body,
+html {
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -9,4 +10,36 @@ body,html {
   height: 100%;
   margin: 0;
   padding: 0;
+}
+.minimap-wrapper {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin: 50px;
+  width: 200px;
+  opacity: 50%;
+  transition: opacity 0.3s ease-in-out;
+}
+#mini-map {
+  width: 100%;
+}
+
+#close {
+  visibility: hidden;
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 2rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.tooltip {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
 }
