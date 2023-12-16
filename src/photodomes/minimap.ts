@@ -20,6 +20,7 @@ export class MiniMap {
         canvasElement.addEventListener('mousemove', (event) => {
             const { x, y } = this.normalizeCoordinates(canvasElement, event);
             this.minimapWrapper.style.opacity = '1';
+            console.log(x,y)
             if (!(this.minimapWrapper.style.width === '200px')) {
                 if (x > 582 && x < 604 && y > 290 && y < 385) {
                     this.drawMap(ctx!, canvasElement);
@@ -32,6 +33,31 @@ export class MiniMap {
                     this.drawMap(ctx!, canvasElement);
                     isHoveredBuilding = true;
                     this.drawImage('/college.png', ctx!, 600, 257);
+                }
+                else if (x > 359  && x < 441 && y > 436 && y < 508) {
+                    this.drawMap(ctx!, canvasElement);
+                    isHoveredBuilding = true;
+                    this.drawImage('/mugar.png', ctx!, 363, 438);
+                }
+                else if (x > 370  && x < 444 && y > 342 && y < 419) {
+                    this.drawMap(ctx!, canvasElement);
+                    isHoveredBuilding = true;
+                    this.drawImage('/aharonian.png', ctx!, 370, 333);
+                }
+                else if (x > 491  && x < 551 && y > 326 && y < 375) {
+                    this.drawMap(ctx!, canvasElement);
+                    isHoveredBuilding = true;
+                    this.drawImage('/philibosian.png', ctx!, 493, 326);
+                }
+                else if (x > 667  && x < 715 && y > 391 && y < 426) {
+                    this.drawMap(ctx!, canvasElement);
+                    isHoveredBuilding = true;
+                    this.drawImage('/heritage.png', ctx!, 670, 390);
+                }
+                else if (x > 557  && x < 611 && y > 405 && y < 436) {
+                    this.drawMap(ctx!, canvasElement);
+                    isHoveredBuilding = true;
+                    this.drawImage('/dormitory.png', ctx!, 557, 405);
                 }
                 else {
                     if (isHoveredBuilding) {
@@ -98,6 +124,11 @@ export class MiniMap {
         };
         this.drawImage('/mehagian.png', ctx!, 582, 290, 0.5);
         this.drawImage('/college.png', ctx!, 600, 257, 0.5);
+        this.drawImage('/mugar.png', ctx!, 363, 438, 0.5);
+        this.drawImage('/aharonian.png', ctx!, 370, 333, 0.5);
+        this.drawImage('/philibosian.png', ctx!, 493, 326, 0.5);
+        this.drawImage('/heritage.png', ctx!, 670, 390, 0.5);
+        this.drawImage('/dormitory.png', ctx!, 557, 405, 0.5);
     }
 
     toggleMinimap(canvasElement: HTMLCanvasElement) {
