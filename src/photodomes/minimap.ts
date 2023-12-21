@@ -3,10 +3,12 @@ export class MiniMap {
     closeButton: HTMLElement;
     tooltip: HTMLElement;
     minimapWrapper: HTMLElement;
+    goToButton: HTMLElement;
     constructor(canvasElement: HTMLCanvasElement, myBabylonScene: MyBabylonScene) {
         this.closeButton = document.getElementById('close')!;
         this.tooltip = document.getElementById('tooltip')!;
         this.minimapWrapper = document.getElementById('minimap-wrapper')!;
+        this.goToButton = document.getElementById('go-to-building')!;
         this.minimapWrapper.style.width = '200px';
 
         this.closeButton.onclick = () => {
@@ -20,7 +22,6 @@ export class MiniMap {
         canvasElement.addEventListener('mousemove', (event) => {
             const { x, y } = this.normalizeCoordinates(canvasElement, event);
             this.minimapWrapper.style.opacity = '1';
-            console.log(x,y)
             if (!(this.minimapWrapper.style.width === '200px')) {
                 if (x > 582 && x < 604 && y > 290 && y < 385) {
                     this.drawMap(ctx!, canvasElement);
@@ -61,7 +62,6 @@ export class MiniMap {
                 }
                 else {
                     if (isHoveredBuilding) {
-                        console.log("drawing map");
                         this.drawMap(ctx!, canvasElement);
                         isHoveredBuilding = false;
                     }
@@ -79,15 +79,29 @@ export class MiniMap {
 
         canvasElement.addEventListener('click', (event) => {
             const { x, y } = this.normalizeCoordinates(canvasElement, event);
-            console.log(x, y);
             this.toggleMinimap(canvasElement);
-            if (!(canvasElement.style.width === '200px')) {
-                if (x > 582 && x < 604 && y > 290 && y < 385) {
-                    myBabylonScene.photodomes[0].transitionToPhotodome(myBabylonScene.photodomes[1], myBabylonScene.getActivePhotodome(), myBabylonScene.camera, myBabylonScene.scene)
-                    isHoveredBuilding = false;
+            if (!(this.minimapWrapper.style.width === '90%')) {
+                if (window.innerWidth > 768) {
+                    if (x > 582 && x < 604 && y > 290 && y < 385) {
+                        myBabylonScene.photodomes[0].transitionToPhotodome(myBabylonScene.photodomes[3], myBabylonScene.getActivePhotodome(), myBabylonScene.camera, myBabylonScene.scene)
+                        isHoveredBuilding = false;
+                    }
+                }
+                else {
+                    if (x > 582 && x < 604 && y > 290 && y < 385) {
+                        this.tooltip.style.display = 'block';
+                        this.tooltip.style.width = "100%";
+                        this.tooltip.style.height = "100%";
+                    }
                 }
             }
         });
+
+        this.goToButton.onclick = () => {
+            this.toggleMinimap(canvasElement);
+            myBabylonScene.photodomes[0].transitionToPhotodome(myBabylonScene.photodomes[3], myBabylonScene.getActivePhotodome(), myBabylonScene.camera, myBabylonScene.scene)
+            isHoveredBuilding = false;
+        }
     }
 
     normalizeCoordinates(canvas: HTMLCanvasElement, event: MouseEvent): { x: number; y: number } {
