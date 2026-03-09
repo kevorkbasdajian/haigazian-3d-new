@@ -105,7 +105,9 @@ Near-term priorities include:
 
 Contributions are welcome.
 
-Until a full `CONTRIBUTING.md` guide is added, contributors should:
+See `CONTRIBUTING.md` for setup and contribution expectations.
+
+Contributors should:
 
 - open an issue before large changes
 - keep pull requests focused and easy to review

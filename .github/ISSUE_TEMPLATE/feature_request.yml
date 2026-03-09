@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a product, contributor-experience, or technical improvement.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What need does this solve?
+      placeholder: Describe the user, maintainer, or contributor problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      placeholder: Describe the change you want to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      placeholder: Mention other options or tradeoffs if relevant.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context
+      placeholder: Mockups, references, roadmap notes, or implementation ideas.
