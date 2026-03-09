@@ -1,49 +1,125 @@
-# Haigazian 3D Online Orientation Program
+# Haigazian 3D Campus Orientation
 
-Welcome to the Haigazian 3D Online Orientation Program repository! This project aims to streamline the navigation experience for incoming students within the university environment. It provides an intuitive online platform equipped with navigational aids like photodomes and a minimap.
+Haigazian 3D Campus Orientation is a Babylon.js and TypeScript web experience for exploring parts of the Haigazian University campus through photodomes, directional arrows, and a minimap-driven navigation flow.
 
-## Table of Contents
+This project started as a student-built university project and is now being prepared as an open-source repository that future students can improve, maintain, and learn from.
 
-- [Introduction](#introduction)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Getting Started](#getting-started)
-- [Usage](#usage)
-- [Code Structure](#code-structure)
-- [Contributing](#contributing)
-- [License](#license)
+## Why this project exists
 
-## Introduction
+Incoming students often arrive on campus without a strong mental map of the buildings, pathways, and key locations they need on their first days.
 
-The Haigazian 3D Online Orientation Program is designed to address the initial disorientation that new students often face when navigating university campuses. By providing an intuitive online platform, this project aims to simplify the transition experience and foster a sense of belonging among students.
+This project aims to make orientation easier by offering:
 
-## Features
+- a visual campus exploration experience
+- quick navigation through connected 360-degree scenes
+- a minimap for building selection and fast travel
+- a practical, real-world open-source project for student contributors
 
-- **Photodomes:** Navigate through key university locations using photorealistic 360-degree images.
-- **Minimap:** Access a compact map for fast travel to buildings, complete with interactive elements and building information display.
-- **Arrow Transitions:** Seamless transitions between photodomes using arrow-shaped 3D models.
+## Current features
 
-## Technologies Used
+- Photodome navigation between campus locations
+- Clickable 3D arrow transitions
+- Minimap overlay with building hotspots
+- Loader overlay and mobile-aware minimap behavior
+- Elevator UI flow for floor-based navigation
 
-- Babylon.js: A powerful WebGL framework for rendering 3D graphics in web browsers.
-- HTML5, CSS, TypeScript: Frontend development technologies for building the user interface.
+## Tech stack
 
-## Getting Started
+- `TypeScript`
+- `Vite`
+- `Babylon.js`
+- `HTML` and `CSS`
+- `npm`
 
-To get started with the project, follow these steps:
+## Getting started
 
-1. Clone the repository.
-2. CD into the project directory.
-3. Run `npm install` to install the project dependencies.
-4. Run `npm run dev` to start the development server.
+### Prerequisites
+
+- Node.js 20.19+
+- npm 9+
+
+### Installation
+
+```bash
+npm install
+```
+
+### Local development
+
+```bash
+npm run dev
+```
+
+Then open the local Vite URL shown in the terminal.
+
+### Production build
+
+```bash
+npm run build
+```
+
+### Preview the production build
+
+```bash
+npm run preview
+```
 
 ## Usage
 
-[Provide usage instructions, such as how to run the project and navigate the online orientation system]
+- Drag on the main scene to look around the current photodome.
+- Click arrows to move between connected locations.
+- Open and interact with the minimap to explore buildings.
+- Use the elevator overlay where available to switch floors.
 
-## Code Structure
+## Project structure
 
-The code is organized as follows:
+- `index.html` - the app shell and required DOM elements
+- `public/` - static images, textures, and campus assets
+- `src/main.ts` - application bootstrap
+- `src/myBabylonScene.ts` - Babylon scene setup and photodome wiring
+- `src/photodomes/` - arrow, photodome, and minimap logic
+- `src/buildings/` - older procedural building helpers and experiments
+- `src/models/` - shared interfaces
+- `AGENTS.md` - repository guidance for coding agents
 
-- `src/`: Contains the main source code files.
-- `assets/`: Includes assets such as images, textures, and 3D models.
+## Build and verification
+
+- `npm run build` - full typecheck and production bundle build
+- `npx tsc --noEmit` - fast typecheck only
+
+At the moment there is no dedicated lint script and no automated test runner configured.
+
+## Open-source status
+
+This repository is being actively prepared for long-term public maintenance.
+
+Near-term priorities include:
+
+- contributor documentation
+- CI automation
+- dependency upgrades
+- scene/config cleanup
+- better separation between app state and scene wiring
+
+## Contributing
+
+Contributions are welcome.
+
+Until a full `CONTRIBUTING.md` guide is added, contributors should:
+
+- open an issue before large changes
+- keep pull requests focused and easy to review
+- preserve existing asset paths and DOM ids unless the change is intentional
+- run `npm run build` before submitting changes
+
+If you are a Haigazian student contributor, this project is intended to be a practical place to learn TypeScript, frontend architecture, 3D interaction, debugging, and open-source collaboration.
+
+## Assets and rights
+
+Code in this repository is released under the MIT License.
+
+Campus photos, branding, maps, and other visual assets are documented separately in `ASSETS.md`. Unless explicitly stated otherwise, do not assume those assets are generally reusable outside this project.
+
+## License
+
+This repository's source code is licensed under the MIT License. See `LICENSE`.

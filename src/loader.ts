@@ -2,7 +2,13 @@ export class Loader {
     loaderElement: HTMLElement;
 
     constructor() {
-        this.loaderElement = document.getElementById('loader')!;
+        const loaderElement = document.getElementById('loader');
+
+        if (!(loaderElement instanceof HTMLElement)) {
+            throw new Error('Required loader element was not found in index.html.');
+        }
+
+        this.loaderElement = loaderElement;
     }
 
     showLoader() {

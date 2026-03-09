@@ -17,7 +17,7 @@ html {
   justify-content: center;
   align-items: center;
   /* filter background only */
-  background: rgba(#4179ba, 0.5);
+  background: rgba(65, 121, 186, 0.5);
 }
 
 #loader img {
