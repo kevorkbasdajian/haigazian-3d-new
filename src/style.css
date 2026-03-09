@@ -5,6 +5,25 @@ html {
   overflow: hidden;
 }
 
+#loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* filter background only */
+  background: rgba(#4179ba, 0.5);
+}
+
+#loader img {
+  animation: 5s spin linear infinite;
+}
+
 #canvas {
   width: 100%;
   height: 100%;
@@ -100,4 +119,14 @@ html {
   align-items: center;
   padding: 50px;
   background-color: #4179ba;
+}
+
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }

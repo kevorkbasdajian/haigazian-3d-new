@@ -29,27 +29,16 @@ export class MyBabylonScene {
     this.light = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(0, 1, 0), this.scene);
     this.light.intensity = 0.7;
 
-    // 0
     this.photodomes.push(new Photodome('gate-a', 'photodomes/gate-a.jpg', 32, 1000, this.scene, [], this.camera));
-    // 1
     this.photodomes.push(new Photodome('gate-a-entrance', 'photodomes/gate-a-entrance.jpg', 32, 1000, this.scene, [], this.camera, { min: 102.62, max: 105.55 }));
-    // 2
     this.photodomes.push(new Photodome('gate-a-mid', 'photodomes/gate-a-mid.jpg', 32, 1000, this.scene, [], this.camera));
-    // 3
     this.photodomes.push(new Photodome('meh-entrance', 'photodomes/meh-entrance.jpg', 32, 1000, this.scene, [], this.camera));
-    // 4
     this.photodomes.push(new Photodome('meh-elevator', 'photodomes/meh-elevator.jpg', 32, 1000, this.scene, [], this.camera));
-    // 5
     this.photodomes.push(new Photodome('meh-dorm', 'photodomes/meh-dorm.jpg', 32, 1000, this.scene, [], this.camera));
-    // 6
     this.photodomes.push(new Photodome('class', 'photodomes/class.jpg', 32, 1000, this.scene, [], this.camera));
-    // 7
     this.photodomes.push(new Photodome('floor-3', 'photodomes/floor-3.jpg', 32, 1000, this.scene, [], this.camera));
-    // 8
     this.photodomes.push(new Photodome('floor-4', 'photodomes/floor-4.jpg', 32, 1000, this.scene, [], this.camera));
-    // 9
     this.photodomes.push(new Photodome('big-class', 'photodomes/big-class.jpg', 32, 1000, this.scene, [], this.camera));
-    // 10
     this.photodomes.push(new Photodome('lab', 'photodomes/lab.jpg', 32, 1000, this.scene, [], this.camera));
 
     this.photodomes[0].setArrows([

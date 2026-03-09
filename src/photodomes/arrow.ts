@@ -3,10 +3,6 @@ import * as BABYLON from '@babylonjs/core';
 import '@babylonjs/core/Gizmos/positionGizmo'
 import { Photodome } from './photodome';
 export class Arrow extends BABYLON.Mesh {
-
-  // gizmoManager: BABYLON.GizmoManager;
-  // rotationGizmo: BABYLON.RotationGizmo;
-  // scalingGizmo: BABYLON.ScaleGizmo;
   parentPhotodome?: Photodome;
   photodome: Photodome;
   myBabylonScene?: MyBabylonScene;
