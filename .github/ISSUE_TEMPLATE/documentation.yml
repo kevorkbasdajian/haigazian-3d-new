@@ -1,0 +1,33 @@
+name: Documentation
+description: Docs, contributor guides, architecture overview, or asset/setup instructions (good for first-time contributors).
+title: "[Docs]: "
+labels:
+  - documentation
+  - good first issue
+body:
+  - type: textarea
+    id: topic
+    attributes:
+      label: What needs documentation?
+      description: Which doc, page, or area?
+      placeholder: |
+        e.g. README, CONTRIBUTING.md, ASSETS.md, ARCHITECTURE.md (or docs/),
+        asset/setup guide, "Good first issues" / contributor onboarding, setup troubleshooting.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change or fix
+      placeholder: |
+        What should be added or clarified? (e.g. list of suggested first contributions,
+        architecture overview for main.ts → scene → photodomes → minimap, how to obtain/run with assets.)
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      placeholder: Links to existing docs, screenshots, or where in the repo this applies.
